@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DarkCom Pentest Console</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  background: radial-gradient(circle at top, #0b1a2a, #000);
+  color: #00ff99;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.container {
+  width: 85%;
+  max-width: 1300px;
+  margin: 40px auto;
+  border: 2px solid #00ff99;
+  padding: 35px;
+  box-shadow: 0 0 30px #00ff99;
+  background: rgba(0,0,0,0.9);
+}
+
+h1 {
+  text-align: center;
+  font-size: 44px;
+  text-shadow: 0 0 14px #00ff99;
+  margin-bottom: 25px;
+}
+
+.story {
+  font-size: 21px;
+  line-height: 1.8;
+  text-align: center;
+  padding: 30px;
+  margin-bottom: 35px;
+  border: 2px dashed #00ff99;
+  background: rgba(0, 20, 20, 0.4);
+}
+
+/* BUTTONS */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+/* 3D BUTTON STYLE */
+button {
+  background: linear-gradient(#00ff99, #009966);
+  border: none;
+  color: black;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px #006644;
+  border-radius: 6px;
+  transition: 0.1s;
+}
+
+button:active {
+  box-shadow: 0 2px #006644;
+  transform: translateY(4px);
+}
+
+button:disabled {
+  background: #444;
+  box-shadow: none;
+  cursor: not-allowed;
+  color: #aaa;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+  display: none;
+  margin-top: 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  background: #111;
+  border: 1px solid #00ff99;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ff99, #00ccff);
+  text-align: center;
+  line-height: 26px;
+  font-weight: bold;
+  color: black;
+}
+
+/* HIDDEN LINK */
+.hidden-link {
+  display: none;
+  margin-top: 35px;
+  text-align: center;
+  font-size: 19px;
+  border-top: 1px solid #00ff99;
+  padding-top: 25px;
+}
+
+.hidden-link a {
+  color: #ff4444;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* QUESTIONS */
+.questions {
+  margin-top: 45px;
+  padding: 30px;
+  border: 2px solid #ff4444;
+  background: rgba(20,0,0,0.6);
+}
+
+.questions h2 {
+  text-align: center;
+  color: #ff4444;
+  text-shadow: 0 0 10px #ff4444;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>☠ DARKCOM PENETRATION TEST ☠</h1>
+
+<div class="story">
+DarkCom Penetration Testers have been hired to investigate a suspected security
+breach involving a financial application known as <b>FakeBank</b>.
+<br><br>
+Multiple users reported that money was transferred from their accounts without
+their knowledge. Internal logs showed no sign of stolen passwords, malware, or
+brute-force attacks.
+<br><br>
+During initial analysis, DarkCom suspected a
+<b>Cross-Site Request Forgery (CSRF)</b> vulnerability — a web attack where a
+logged-in user’s browser is tricked into sending a trusted request without the
+user realizing it.
+<br><br>
+Further investigation revealed that FakeBank’s <b>FORGOT PASSWORD</b> feature
+behaves unusually. Instead of simply resetting credentials, it appears to
+trigger authenticated actions automatically.
+<br><br>
+Your mission is to act as a DarkCom penetration tester:
+<br>
+• Perform reconnaissance  
+• Analyze session behavior  
+• Identify the vulnerable button  
+• Discover the hidden FakeBank system  
+• Exploit the CSRF flaw  
+• Transfer money from the target account  
+• Capture the flag
+<br><br>
+<b>Remember:</b> attackers don’t always get direct links. Sometimes the path to
+the target is hidden in plain sight.
+</div>
+
+<div class="buttons">
+  <button onclick="startTask(this)">Recon Scan</button>
+  <button onclick="startTask(this)">Port Scan</button>
+  <button onclick="startTask(this)">Session Analysis</button>
+  <button onclick="startTask(this)">App Logic Review</button>
+  <button onclick="startPayload(this)">Execute Payload</button>
+</div>
+
+<div class="progress-container" id="progressContainer">
+  <div class="progress-bar">
+    <div class="progress" id="progress">0%</div>
+  </div>
+</div>
+
+<div class="hidden-link" id="hiddenLink">
+  🔓 Hidden FakeBank Application Found<br><br>
+  <a href="https://rcajegas.github.io/CSRFCTFforSkillspire/" target="_blank">
+    https://rcajegas.github.io/CSRFCTFforSkillspire/
+  </a>
+  <br><br>
+  Credentials discovered during reconnaissance:<br>
+  <b>Username:</b> chaltubetsyhassanjohn<br>
+  <b>Password:</b> admin
+</div>
+
+<div class="questions">
+  <h2>📋 CTF QUESTIONS</h2>
+  <p>1️⃣ What is the name of the button that causes the CSRF?</p>
+  <p>2️⃣ What is the flag?</p>
+</div>
+
+</div>
+
+<script>
+let running = false;
+
+function startTask(btn) {
+  if (running) return;
+  runProgress(btn, false);
+}
+
+function startPayload(btn) {
+  if (running) return;
+  runProgress(btn, true);
+}
+
+function runProgress(btn, reveal) {
+  running = true;
+  btn.disabled = true;
+
+  const container = document.getElementById("progressContainer");
+  const bar = document.getElementById("progress");
+  container.style.display = "block";
+
+  let percent = 0;
+  const totalTime = 300; // 5 minutes
+  const intervalTime = 3000; // update every 3 seconds
+  const step = 100 / (totalTime / 3);
+
+  const interval = setInterval(() => {
+    percent += step;
+    if (percent >= 100) {
+      percent = 100;
+      clearInterval(interval);
+      running = false;
+      btn.disabled = false;
+      if (reveal) {
+        document.getElementById("hiddenLink").style.display = "block";
+      }
+    }
+    bar.style.width = percent + "%";
+    bar.textContent = Math.floor(percent) + "%";
+  }, intervalTime);
+}
+</script>
+
+</body>
+</html>
